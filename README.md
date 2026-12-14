@@ -59,7 +59,7 @@ Live AMT connections, remote desktop (KVM), Serial over LAN (SOL), and IDE redir
 | --- | --- |
 | [upstream/](upstream) | Git submodule pinned to the upstream source revision |
 | [prepare.mjs](prepare.mjs) | Builds the desktop interface from the upstream FullSite preset and adapts script loading and local storage for Node.js 26 |
-| [build.sh](build.sh) | Downloads and verifies NW.js, generates the app icon and metadata, and signs the bundle |
+| [build.sh](build.sh) | Downloads and verifies NW.js, copies the original macOS 0.9.5 icon from `assets/MeshCommander.icns`, sets bundle metadata, and signs the bundle |
 | [smoke.mjs](smoke.mjs) | Tests startup and persistence with an isolated profile |
 | `.cache/` and `dist/` | Local build cache and generated app, both ignored by Git |
 

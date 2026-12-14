@@ -28,13 +28,7 @@ for key in CFBundleShortVersionString CFBundleVersion; do
 done
 plutil -remove CFBundleURLTypes "$plist"
 plutil -insert NSLocalNetworkUsageDescription -string 'MeshCommander connects to Intel AMT computers on your local network.' "$plist"
-icons=$stage/app.iconset
-mkdir "$icons"
-for n in 16 32 128 256 512; do
-  sips -z "$n" "$n" upstream/mesh256.png --out "$icons/icon_${n}x$n.png" >/dev/null
-  sips -z "$((2*n))" "$((2*n))" upstream/mesh256.png --out "$icons/icon_${n}x$n@2x.png" >/dev/null
-done
-iconutil -c icns "$icons" -o "$res/app.icns"
+cp assets/MeshCommander.icns "$res/app.icns"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 if [[ -d dist/MeshCommander.app ]]; then mv dist/MeshCommander.app "$stage/previous.app"; fi
